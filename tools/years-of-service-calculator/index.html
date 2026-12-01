@@ -471,8 +471,81 @@
 .tpl-fig{margin:14px 0}
 .tpl-fig figcaption{font-size:.88rem;color:#44554d;margin-top:6px}
 </style>
+<style>
+/* Template v2 — 27 Nov 2026: visual layer; structure/order unchanged (v1) */
+body.v2{--max:1240px}
+body.v2 .container{width:min(100% - 40px,1240px)}
+/* V2-2 section rhythm + alternating bands */
+body.v2 section.tpl-sec{padding:72px 0}
+body.v2 section.section{padding-top:72px;padding-bottom:72px}
+body.v2 .author-section{padding:72px 0}
+body.v2 section.v2-band{background:#f7fbf9;box-shadow:0 0 0 100vmax #f7fbf9;clip-path:inset(0 -100vmax);border-top:1px solid #e3efe9}
+body.v2 .calc-shell{padding-bottom:56px}
+/* V2-3 section headers */
+body.v2 .tpl-sec h2,body.v2 #faq h2,body.v2 #related-tools h2,body.v2 #related-guides h2,body.v2 .author-section h2{font-family:var(--font-display);font-size:34px;line-height:1.15}
+body.v2 .tpl-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#075433;margin-bottom:12px}
+body.v2 .sticky-cell .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#075433;margin-bottom:12px}
+body.v2 #faq .sticky-cell .kicker{color:#c2410c}
+/* V2-9 method H3s */
+body.v2 #method h3{font-family:var(--font-display);font-size:22px;line-height:1.2;margin:32px 0 12px}
+body.v2 #method h3:first-of-type{margin-top:20px}
+/* V2-11 steps: numbered 2x2 grid */
+body.v2 .tpl-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:v2step;list-style:none;margin:20px 0 0;padding:0}
+body.v2 .tpl-steps li{counter-increment:v2step;position:relative;border:1px solid #d3e5de;border-radius:12px;padding:18px 20px 18px 64px;background:#fff;box-shadow:0 4px 18px rgba(4,47,42,.04);font-size:14.5px;line-height:1.55;color:#243831}
+body.v2 .tpl-steps li::before{content:counter(v2step);position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;background:#042f2a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+body.v2 .tpl-steps li strong{display:block;font-size:16px;font-weight:700;color:#042f2a;margin-bottom:4px}
+/* V2-4 unified tables */
+body.v2 .v2-table-wrap{border:1px solid #d3e5de;border-radius:12px;box-shadow:0 4px 18px rgba(4,47,42,.04);overflow-x:auto;margin:24px 0;background:#fff}
+body.v2 .v2-table-wrap table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
+body.v2 .v2-table-wrap table th{background:#042f2a;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:14px 18px;text-align:left;white-space:nowrap;border:0}
+body.v2 .v2-table-wrap table td{padding:14px 18px;border-bottom:1px solid #e5efea;vertical-align:top;color:#243831;font-size:14px;line-height:1.55}
+body.v2 .v2-table-wrap table tbody tr:nth-child(even){background:#f8fcfa}
+body.v2 .v2-table-wrap table tbody tr:hover{background:#edf7f2}
+body.v2 .v2-table-wrap table tbody tr:last-child td{border-bottom:0}
+body.v2 #worked-example .v2-table-wrap tbody tr:last-child td{font-weight:700;border-top:2px solid #042f2a}
+body.v2 .v2-table-cap{font-size:15px;font-weight:700;color:#042f2a;margin:0 0 6px}
+body.v2 .v2-table-howto{font-size:13.5px;color:#3d5a50;margin:0 0 12px}
+body.v2 .v2-scroll-hint{display:none;font-size:13px;color:#3d5a50;margin:0 0 8px}
+/* V2-7 FAQ single-column cards, accordion everywhere (decisions 5 + 8,
+   approved 30 Nov 2026 — same .faq-card markup/CSS as the homepage and
+   voting-age; Q/A text untouched, visible FAQ == schema) */
+body.v2 #faq .paired-section{display:block}
+body.v2 #faq .sticky-cell{position:static;margin-bottom:24px}
+body.v2 #faq .sticky-cell p{max-width:68ch}
+body.v2 .faq .faq-card{border:1px solid #d3e5de;border-radius:12px;padding:0;margin-bottom:12px;background:#fff;overflow:hidden}
+body.v2 .faq .faq-card:last-child{margin-bottom:0}
+body.v2 .faq .faq-card summary{padding:18px 20px;font-size:16px;font-weight:600;color:#042f2a;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+body.v2 .faq .faq-card summary::-webkit-details-marker{display:none}
+body.v2 .faq .faq-card summary::after{content:'+';font-size:20px;font-weight:400;color:#075433;flex:0 0 auto}
+body.v2 .faq .faq-card[open]{background:#f8fcfa;border-color:#075433}
+body.v2 .faq .faq-card[open] summary{border-bottom:1px solid #d3e5de}
+body.v2 .faq .faq-card[open] summary::after{content:'–'}
+body.v2 .faq .faq-card p{padding:18px 20px;margin:0;font-size:15px;line-height:1.6}
+/* V2-6 related cards */
+body.v2 .related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.v2 .related-card{display:flex;flex-direction:column;height:100%}
+body.v2 .related-card h3{font-family:var(--font-display);font-size:20px;line-height:1.25}
+body.v2 .related-card p{font-size:14.5px;line-height:1.55}
+body.v2 .related-card.v2-filler{background:#f7fbf9}
+/* V2-8 byline under the H1 lead */
+body.v2 .tool-hero-copy .tpl-byline{margin:2px 0 16px;font-size:14px;color:#3d5a50}
+body.v2 .tool-hero-copy .tpl-byline a{color:#075433;font-weight:600}
+@media (max-width:1080px){body.v2 .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+body.v2 section.tpl-sec,body.v2 section.section,body.v2 .author-section{padding-top:56px;padding-bottom:56px}
+body.v2 .tpl-sec h2,body.v2 #faq h2,body.v2 #related-tools h2,body.v2 #related-guides h2,body.v2 .author-section h2{font-size:28px}
+body.v2 #method h3{font-size:20px}
+body.v2 .tpl-steps{grid-template-columns:1fr}
+body.v2 .v2-table-wrap table{min-width:560px}
+body.v2 .v2-scroll-hint{display:block}
+body.v2 .related-grid{grid-template-columns:1fr}
+}
+
+/* 30 Nov: mobile overflow fix (true scrollWidth metric) */
+body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
+</style>
 </head>
-<body class="page">
+<body class="page v2">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Sitewide Header Navigation (Authentic Age Calculator Lab Header) -->
@@ -489,20 +562,16 @@
           <span class="eyebrow">Finance &amp; Professional · Free Online Tool</span>
           <h1>Years of Service Calculator</h1>
           <p class="lead">Enter a joining date and a reference date to get completed years, months and days of service, total service days, decimal years and the next work anniversary.</p>
+          <p class="tpl-byline">Updated November 26, 2026 · By <a href="../../author/navjeet-kamboj/">Navjeet Kamboj</a></p>
           <div class="trust-row">
             <span class="trust-pill">&#10003; Exact Calendar Y/M/D</span>
             <span class="trust-pill">&#10003; Browser-Side Arithmetic</span>
             <span class="trust-pill">&#10003; Copy &amp; Print</span>
             <span class="trust-pill">&#10003; No Sign-Up Required</span>
           </div>
-          <div class="meta-compact">
-            <span>By <a href="../../author/navjeet-kamboj/">Navjeet Kamboj</a></span>
-            <span>•</span>
-            <span>Updated November 26, 2026</span>
-            <span>•</span>
-            <span>Category: <a href="../../categories/finance-professional/">Finance &amp; Professional</a></span>
-          </div>
         </div>
+        <!-- v2: meta-compact removed — author/date now live in the byline above;
+             category is already in the breadcrumb + eyebrow, so this line only duplicated them. -->
 
         <!-- Featured Media -->
         <figure class="tool-featured-media">
@@ -652,7 +721,10 @@
                 <span id="nextMilestoneHighlight" style="font-size:var(--t-xs); color:var(--muted); font-weight:normal;">—</span>
               </div>
             </summary>
-            <div style="overflow-x:auto;">
+            <p class="v2-table-cap">Career milestones and anniversary schedule</p>
+            <p class="v2-table-howto">Read across: each row is one milestone — its anniversary date, status, and days until or since.</p>
+            <p class="v2-scroll-hint">Scroll sideways to see all columns →</p>
+            <div class="v2-table-wrap" style="overflow-x:auto;">
               <table class="milestone-table">
                 <thead>
                   <tr>
@@ -671,22 +743,26 @@
         </div>
       </div>
     </section>
-<section class="tpl-sec" id="how-to-use"><div class="container"><span class="tpl-kicker">How it works</span><h2>How to use this calculator</h2><ol class="tpl-steps">
+<section class="tpl-sec v2-band" id="how-to-use"><div class="container"><span class="tpl-kicker">How it works</span><h2>How to use this calculator</h2><ol class="tpl-steps">
 <li><strong>Enter the joining date</strong> — use the official first day of active employment, as shown on the contract or onboarding record.</li>
 <li><strong>Choose the reference date</strong> — keep Today for current tenure, or pick a date for a past role, a resignation, or a future projection.</li>
 <li><strong>Decide whether to include the end date</strong> — tick the box only if the last day was a full paid day of service; it adds exactly one day.</li>
 <li><strong>Calculate and read the result</strong> — the card shows completed years, months and days first, then total days, decimal years, working days and the next anniversary.</li>
 </ol></div></section>
-<section class="tpl-sec" id="worked-example"><div class="container"><span class="tpl-kicker">Worked example</span><h2>Worked example: 4 June 2019 to 10 February 2026</h2><p>A joining date of 4 June 2019 and a reference date of 10 February 2026, run through this page's own engine.</p><table class="tpl-table"><caption>Step-by-step decomposition of 4 June 2019 to 10 February 2026</caption>
+<section class="tpl-sec" id="worked-example"><div class="container"><span class="tpl-kicker">Worked example</span><h2>Worked example: 4 June 2019 to 10 February 2026</h2><p>A joining date of 4 June 2019 and a reference date of 10 February 2026, run through this page's own engine.</p><p class="v2-table-cap">Step-by-step decomposition of 4 June 2019 to 10 February 2026</p>
+<p class="v2-table-howto">Read across: each step adds years, months, or days to the running total.</p>
+<p class="v2-scroll-hint">Scroll sideways to see all columns →</p>
+<div class="v2-table-wrap"><table class="tpl-table">
 <thead><tr><th>Step</th><th>Interval</th><th class="num">Adds</th><th>Running total</th></tr></thead><tbody>
 <tr><td>1. Full years</td><td>4 June 2019 → 4 June 2025</td><td class="num">6 years</td><td>6 years, 0 months, 0 days</td></tr>
 <tr><td>2. Full months</td><td>4 June 2025 → 4 February 2026</td><td class="num">8 months</td><td>6 years, 8 months, 0 days</td></tr>
 <tr><td>3. Residual days</td><td>4 February 2026 → 10 February 2026</td><td class="num">6 days</td><td>6 years, 8 months, 6 days</td></tr>
 <tr><td>Total elapsed</td><td>4 June 2019 → 10 February 2026</td><td class="num">2,443 days</td><td>2,443 ÷ 365.2425 = 6.69 decimal years</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Working days in the same span are 1,745 (Mondays to Fridays, counting the joining date and excluding the reference date). The next work anniversary is the 7th, on 4 June 2026, 114 days after the reference date. Ticking “Include the end date” adds one day: 2,444 days, or 6 years, 8 months and 7 days.</p></div></section>
-<section class="tpl-sec" id="method"><div class="container"><span class="tpl-kicker">Method</span><h2>Method: calendar-anniversary arithmetic</h2><p>The engine counts in completed calendar units, never by dividing by 30 or 365. It first counts whole years to the last joining-date anniversary, then whole months, then the remaining days. When the day count goes negative, it borrows from the previous calendar month, so February is handled by its real length of 28 or 29 days. All dates are normalised to local midnight before subtraction.</p>
-<p>Total elapsed days are the plain calendar difference between the two midnights. Decimal years divide that total by 365.2425, the average length of a Gregorian year, and are shown to two decimal places. Working days count Mondays to Fridays from the joining date up to, but not including, the reference date; public holidays are not subtracted. The next anniversary is the next occurrence of the joining month and day, clamped to 28 February in a non-leap year for a 29 February joining date. Breaks in service are never credited automatically: each term is calculated on its own and the totals are added through the additional service period fields.</p></div></section>
+<section class="tpl-sec v2-band" id="method"><div class="container"><span class="tpl-kicker">Method</span><h2>Method: calendar-anniversary arithmetic</h2><h3>How the count works</h3><p>The engine counts in completed calendar units, never by dividing by 30 or 365. It first counts whole years to the last joining-date anniversary, then whole months, then the remaining days. When the day count goes negative, it borrows from the previous calendar month, so February is handled by its real length of 28 or 29 days. All dates are normalised to local midnight before subtraction.</p>
+<h3>Decimal years</h3><p>Total elapsed days are the plain calendar difference between the two midnights. Decimal years divide that total by 365.2425, the average length of a Gregorian year, and are shown to two decimal places.</p>
+<h3>Working days and anniversaries</h3><p>Working days count Mondays to Fridays from the joining date up to, but not including, the reference date; public holidays are not subtracted. The next anniversary is the next occurrence of the joining month and day, clamped to 28 February in a non-leap year for a 29 February joining date. Breaks in service are never credited automatically: each term is calculated on its own and the totals are added through the additional service period fields.</p></div></section>
 <section class="tpl-sec" id="reading-result"><div class="container"><span class="tpl-kicker">Reading your result</span><h2>Reading your result</h2><p>The result card gives the same tenure in four forms. Use the form your reader asks for:</p><ul>
 <li>Completed years, months and days — the headline answer for resumes, service certificates and recognition letters.</li>
 <li>Total elapsed days — the exact day count payroll and benefits teams use to check probation or leave accrual.</li>
@@ -694,7 +770,9 @@
 <li>Working days — an estimate of Mondays to Fridays only; it excludes weekends but not public holidays.</li>
 <li>Next work anniversary — the date and the days remaining until the next joining-date anniversary.</li>
 </ul></div></section>
-<section class="tpl-sec" id="visual"><div class="container"><span class="tpl-kicker">At a glance</span><h2>Milestone schedule from 4 June 2019</h2><p>Read across for each standard milestone: its calendar date, whether it had been reached by 10 February 2026, and how far away it was.</p><table class="tpl-table"><caption>Career milestones for a 4 June 2019 start, measured against 10 February 2026</caption>
+<section class="tpl-sec v2-band" id="visual"><div class="container"><span class="tpl-kicker">At a glance</span><h2>Milestone schedule from 4 June 2019</h2><p class="v2-table-howto">Read across for each standard milestone: its calendar date, whether it had been reached by 10 February 2026, and how far away it was.</p><p class="v2-table-cap">Career milestones for a 4 June 2019 start, measured against 10 February 2026</p>
+<p class="v2-scroll-hint">Scroll sideways to see all columns →</p>
+<div class="v2-table-wrap"><table class="tpl-table">
 <thead><tr><th>Milestone</th><th>Date</th><th>Status</th><th class="num">Days</th></tr></thead><tbody>
 <tr><td>1 year</td><td>4 June 2020</td><td>Achieved</td><td class="num">2,077 days ago</td></tr>
 <tr><td>2 years</td><td>4 June 2021</td><td>Achieved</td><td class="num">1,712 days ago</td></tr>
@@ -705,7 +783,7 @@
 <tr><td>20 years</td><td>4 June 2039</td><td>Upcoming</td><td class="num">4,862 days away</td></tr>
 <tr><td>25 years</td><td>4 June 2044</td><td>Upcoming</td><td class="num">6,689 days away</td></tr>
 <tr><td>30 years</td><td>4 June 2049</td><td>Upcoming</td><td class="num">8,515 days away</td></tr>
-</tbody></table></div></section>
+</tbody></table></div></div></section>
 <section class="tpl-sec" id="limits"><div class="container"><span class="tpl-kicker">Limits</span><h2>What this tool does not do</h2><ul>
 <li>It measures calendar tenure only. Qualifying service for pensions, gratuity or severance follows employer policy and labour law, which can deduct leave or require minimum hours.</li>
 <li>Working days are an estimate: weekends are excluded, but public holidays and part-time schedules are not.</li>
@@ -713,13 +791,13 @@
 <li>The result is only as accurate as the dates entered. A joining date taken from memory instead of the contract can shift every figure.</li>
 <li>Decimal years are an actuarial convenience, not a calendar duration. Do not quote 6.69 years where a contract asks for completed years and months.</li>
 </ul></div></section>
-<section class="section" id="faq"><div class="container paired-section"><div class="sticky-cell"><span class="kicker">Common Questions</span><h2>Years of Service Calculator FAQ</h2><p>Clear answers to common questions about calculating tenure, month lengths, rehire rules, and legal distinctions.</p></div><div class="content-cell faq">
-<details><summary>How is years of service calculated?</summary><p>Years of service is calculated by taking your official joining date and measuring elapsed time to your reference date. First, count completed calendar years, then remaining whole calendar months, and finally the residual days.</p></details>
-<details><summary>Does the calculator include the end date?</summary><p>By default, calendar interval subtraction is exclusive of the end date. If you check 'Include the end date (+1 day)', the calculation counts your final day as a completed working day.</p></details>
-<details><summary>How are decimal years calculated?</summary><p>Decimal years divide total elapsed calendar days by 365.2425 (the average days in a Gregorian calendar year accounting for quadrennial leap years).</p></details>
-<details><summary>How does a leap year affect service calculation?</summary><p>A leap year adds February 29 (366 days in the year), increasing the total day count by 1. However, full annual calendar anniversaries remain intact on your joining calendar date.</p></details>
-<details><summary>What if my start date was February 29?</summary><p>In non-leap years, February 29 does not occur. Under standard calendar rules, your anniversary is marked either on February 28 or March 1 depending on organizational policy.</p></details>
-<details><summary>How do breaks in service affect my tenure?</summary><p>A calendar calculator measures continuous elapsed duration between two dates. If you left and rejoined, each term is calculated separately and summed, excluding the break period.</p></details>
+<section class="section v2-band" id="faq"><div class="container paired-section"><div class="sticky-cell"><span class="kicker">Common Questions</span><h2>Years of Service Calculator FAQ</h2><p>Clear answers to common questions about calculating tenure, month lengths, rehire rules, and legal distinctions.</p></div><div class="content-cell faq">
+<details class="faq-card"><summary>How is years of service calculated?</summary><p>Years of service is calculated by taking your official joining date and measuring elapsed time to your reference date. First, count completed calendar years, then remaining whole calendar months, and finally the residual days.</p></details>
+<details class="faq-card"><summary>Does the calculator include the end date?</summary><p>By default, calendar interval subtraction is exclusive of the end date. If you check 'Include the end date (+1 day)', the calculation counts your final day as a completed working day.</p></details>
+<details class="faq-card"><summary>How are decimal years calculated?</summary><p>Decimal years divide total elapsed calendar days by 365.2425 (the average days in a Gregorian calendar year accounting for quadrennial leap years).</p></details>
+<details class="faq-card"><summary>How does a leap year affect service calculation?</summary><p>A leap year adds February 29 (366 days in the year), increasing the total day count by 1. However, full annual calendar anniversaries remain intact on your joining calendar date.</p></details>
+<details class="faq-card"><summary>What if my start date was February 29?</summary><p>In non-leap years, February 29 does not occur. Under standard calendar rules, your anniversary is marked either on February 28 or March 1 depending on organizational policy.</p></details>
+<details class="faq-card"><summary>How do breaks in service affect my tenure?</summary><p>A calendar calculator measures continuous elapsed duration between two dates. If you left and rejoined, each term is calculated separately and summed, excluding the break period.</p></details>
 </div></div></section>
 <section class="author-section" data-author-bio>
       <div class="container">
@@ -740,8 +818,6 @@
           </div>
         </div>
       </div>
-    
-<p class="tpl-byline">Updated November 26, 2026 · By <a href="../../author/navjeet-kamboj/">Navjeet Kamboj</a></p>
 </section>
 <section class="section soft" id="related-tools">
       <div class="container paired-section">
@@ -771,6 +847,16 @@
               <small>Finance &amp; Professional</small>
               <h3>Retirement Age Calculator</h3>
               <p>Determine your projected retirement date and remaining service milestones.</p>
+            </a>
+<a class="related-card v2-filler" href="../../">
+              <small>Age Calculator Lab</small>
+              <h3>Browse all calculators &rarr;</h3>
+              <p>See the full directory of calculators and date tools on Age Calculator Lab.</p>
+            </a>
+<a class="related-card v2-filler" href="../../categories/finance-professional/">
+              <small>Finance &amp; Professional</small>
+              <h3>More finance &amp; professional tools &rarr;</h3>
+              <p>Explore the other tools in this category.</p>
             </a>
 </div>
 </div>
@@ -804,6 +890,16 @@
               <small>Article #4</small>
               <h3>How Many Days Have I Worked? Calculate Total Days of Service</h3>
               <p>Count every single day of your employment: the inclusive +1 day rule, business weekdays, and leap-year handling.</p>
+            </a>
+<a class="related-card v2-filler" href="../../methodology/">
+              <small>Age Calculator Lab</small>
+              <h3>Editorial methodology &rarr;</h3>
+              <p>Read the standards behind every guide on this site.</p>
+            </a>
+<a class="related-card v2-filler" href="../../author/navjeet-kamboj/">
+              <small>Age Calculator Lab</small>
+              <h3>More from Navjeet Kamboj &rarr;</h3>
+              <p>Guides and tools from the author of Age Calculator Lab.</p>
             </a>
 </div>
 </div>
