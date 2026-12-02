@@ -5887,15 +5887,13 @@ main section[id] { scroll-margin-top: 118px; }
 .formula-cards-grid { align-items: start; }
 </style>
 <style>
-/* Sticky short columns (2026-11-02, user request, milestones precedent):
-   in the visuals strip and the formula cards, the shorter column now
-   stays pinned (top: 90px, below the sticky header) while the longer
-   neighbour scrolls, so no blank gap appears beside the scrolling
-   content. Applied to both items in each row; the taller one has no
-   travel, so it scrolls normally. Desktop only - both rows stack to
-   one column at <=768px, where sticky would be a no-op. */
+/* D1 hotfix (2026-12-02): visuals-strip cards must NOT stick — sticky cards
+   covered the section table on scroll (up to 244,621 px² overlap at 1280px,
+   audit D1). Cards now scroll normally; the table is never underneath them.
+   Formula-cards sticky left as-is: the audit flagged no defect there.
+   The blank-gap concern from 2026-11-02 is a v3 restructure item, not a
+   reason to keep covering the table. */
 @media (min-width: 769px) {
-  .tool-visuals-strip > .container > .visual-panel-card { position: sticky; top: 90px; }
   .formula-cards-grid > div { position: sticky; top: 90px; }
 }
 </style>
