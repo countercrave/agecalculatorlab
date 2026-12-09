@@ -455,7 +455,7 @@
 <style>
 .tpl-sec{padding:28px 0}
 .tpl-sec h2{font-size:1.5rem;margin:0 0 10px}
-.tpl-sec p{max-width:68ch}
+.tpl-sec p.tpl-lead{max-width:68ch}
 .tpl-kicker{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b6e4f;margin-bottom:6px}
 .tpl-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .tpl-steps li{border:1px solid #dfe8e2;border-radius:10px;padding:12px 14px}
@@ -472,80 +472,158 @@
 .tpl-fig figcaption{font-size:.88rem;color:#44554d;margin-top:6px}
 </style>
 <style>
-/* Template v2 — 27 Nov 2026: visual layer; structure/order unchanged (v1) */
-body.v2{--max:1240px}
-body.v2 .container{width:min(100% - 40px,1240px)}
-/* V2-2 section rhythm + alternating bands */
-body.v2 section.tpl-sec{padding:72px 0}
-body.v2 section.section{padding-top:72px;padding-bottom:72px}
-body.v2 .author-section{padding:72px 0}
-body.v2 section.v2-band{background:#f7fbf9;box-shadow:0 0 0 100vmax #f7fbf9;clip-path:inset(0 -100vmax);border-top:1px solid #e3efe9}
-body.v2 .calc-shell{padding-bottom:56px}
-/* V2-3 section headers */
-body.v2 .tpl-sec h2,body.v2 #faq h2,body.v2 #related-tools h2,body.v2 #related-guides h2,body.v2 .author-section h2{font-family:var(--font-display);font-size:34px;line-height:1.15}
-body.v2 .tpl-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#075433;margin-bottom:12px}
-body.v2 .sticky-cell .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#075433;margin-bottom:12px}
-body.v2 #faq .sticky-cell .kicker{color:#c2410c}
-/* V2-9 method H3s */
-body.v2 #method h3{font-family:var(--font-display);font-size:22px;line-height:1.2;margin:32px 0 12px}
-body.v2 #method h3:first-of-type{margin-top:20px}
-/* V2-11 steps: numbered 2x2 grid */
-body.v2 .tpl-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:v2step;list-style:none;margin:20px 0 0;padding:0}
-body.v2 .tpl-steps li{counter-increment:v2step;position:relative;border:1px solid #d3e5de;border-radius:12px;padding:18px 20px 18px 64px;background:#fff;box-shadow:0 4px 18px rgba(4,47,42,.04);font-size:14.5px;line-height:1.55;color:#243831}
-body.v2 .tpl-steps li::before{content:counter(v2step);position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;background:#042f2a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
-body.v2 .tpl-steps li strong{display:block;font-size:16px;font-weight:700;color:#042f2a;margin-bottom:4px}
-/* V2-4 unified tables */
-body.v2 .v2-table-wrap{border:1px solid #d3e5de;border-radius:12px;box-shadow:0 4px 18px rgba(4,47,42,.04);overflow-x:auto;margin:24px 0;background:#fff}
-body.v2 .v2-table-wrap table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
-body.v2 .v2-table-wrap table th{background:#042f2a;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:14px 18px;text-align:left;white-space:nowrap;border:0}
-body.v2 .v2-table-wrap table td{padding:14px 18px;border-bottom:1px solid #e5efea;vertical-align:top;color:#243831;font-size:14px;line-height:1.55}
-body.v2 .v2-table-wrap table tbody tr:nth-child(even){background:#f8fcfa}
-body.v2 .v2-table-wrap table tbody tr:hover{background:#edf7f2}
-body.v2 .v2-table-wrap table tbody tr:last-child td{border-bottom:0}
-body.v2 #worked-example .v2-table-wrap tbody tr:last-child td{font-weight:700;border-top:2px solid #042f2a}
-body.v2 .v2-table-cap{font-size:15px;font-weight:700;color:#042f2a;margin:0 0 6px}
-body.v2 .v2-table-howto{font-size:13.5px;color:#3d5a50;margin:0 0 12px}
-body.v2 .v2-scroll-hint{display:none;font-size:13px;color:#3d5a50;margin:0 0 8px}
-/* V2-7 FAQ single-column cards, accordion everywhere (decisions 5 + 8,
-   approved 30 Nov 2026 — same .faq-card markup/CSS as the homepage and
-   voting-age; Q/A text untouched, visible FAQ == schema) */
-body.v2 #faq .paired-section{display:block}
-body.v2 #faq .sticky-cell{position:static;margin-bottom:24px}
-body.v2 #faq .sticky-cell p{max-width:68ch}
-body.v2 .faq .faq-card{border:1px solid #d3e5de;border-radius:12px;padding:0;margin-bottom:12px;background:#fff;overflow:hidden}
-body.v2 .faq .faq-card:last-child{margin-bottom:0}
-body.v2 .faq .faq-card summary{padding:18px 20px;font-size:16px;font-weight:600;color:#042f2a;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-body.v2 .faq .faq-card summary::-webkit-details-marker{display:none}
-body.v2 .faq .faq-card summary::after{content:'+';font-size:20px;font-weight:400;color:#075433;flex:0 0 auto}
-body.v2 .faq .faq-card[open]{background:#f8fcfa;border-color:#075433}
-body.v2 .faq .faq-card[open] summary{border-bottom:1px solid #d3e5de}
-body.v2 .faq .faq-card[open] summary::after{content:'–'}
-body.v2 .faq .faq-card p{padding:18px 20px;margin:0;font-size:15px;line-height:1.6}
-/* V2-6 related cards */
-body.v2 .related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-body.v2 .related-card{display:flex;flex-direction:column;height:100%}
-body.v2 .related-card h3{font-family:var(--font-display);font-size:20px;line-height:1.25}
-body.v2 .related-card p{font-size:14.5px;line-height:1.55}
-body.v2 .related-card.v2-filler{background:#f7fbf9}
-/* V2-8 byline under the H1 lead */
-body.v2 .tool-hero-copy .tpl-byline{margin:2px 0 16px;font-size:14px;color:#3d5a50}
-body.v2 .tool-hero-copy .tpl-byline a{color:#075433;font-weight:600}
-@media (max-width:1080px){body.v2 .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Template v3 — 7 Dec 2026: model tool page (Years of Service); no prose-only sections */
+body.v3{--v3-ink:#042f2a;--v3-deep:#03211c;--v3-brand:#075433;--v3-green:#08745a;--v3-amber:#f5cb6d;--v3-coral:#ff9a77;--v3-sage:#e9f4ee;--v3-sage-soft:#f4faf7;--v3-line:#d3e5de;--v3-line-soft:#e5efea;--v3-text:#243831;--v3-muted:#3d5a50;--v3-rust:#c2410c;--v3-on-dark:#cfe3da;--v3-amber-soft:#fdf3d7;--v3-amber-ink:#7a4a00}
+/* V3-0 NO sticky on content — header + jumpbar are navigation chrome only.
+   .paired-section is forced single-column so its sticky intro cell can never pin
+   beside scrolling content at 1280px+ (D1-class hazard, uncaught by the audit). */
+body.v3 .paired-section .sticky-cell,body.v3 .sticky-cell,body.v3 .results-panel,body.v3 .tool-toc{position:static !important;top:auto !important}
+body.v3 .paired-section{display:block !important}
+/* V3-1 containers: 1240px (unchanged); 20px side padding on mobile */
+body.v3 .container{width:min(100% - 40px,1240px) !important}
+/* V3-2 section rhythm: 80px desktop / 56px mobile; 3-tone bands (white / sage / deep).
+   Plain backgrounds on the section element — no v2 box-shadow + clip-path trick. */
+body.v3 section.tpl-sec,body.v3 section.section,body.v3 .author-section{padding-top:80px !important;padding-bottom:80px !important}
+body.v3 section.v3-band{background:var(--v3-sage) !important}
+/* Deep band (Method) — ID wins over the sage band rule */
+body.v3 #method{background:var(--v3-ink) !important}
+body.v3 #method h2{color:#fff}
+body.v3 #method .tpl-lead{color:var(--v3-on-dark)}
+body.v3 #method .tpl-kicker{background:rgba(255,255,255,.12) !important;color:#a9ead1 !important}
+/* V3-3 header: solid white (no alpha, no blur); shrinkable row; collapse before overflow (D3) */
+body.v3 .site-header{background:#ffffff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+body.v3 .site-header .nav{min-width:0}
+body.v3 .site-header .brand{flex:none;min-width:0}
+body.v3 .site-header .nav-links{min-width:0}
+body.v3 .site-header .nav-search-wrap{flex:none}
+@media (max-width:1600px){body.v3 .site-header .nav:not(.open) .nav-links>a:not(.nav-cta){display:none !important}}
+body.v3 .nav-category-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr)) !important}
+/* V3-4 section headers: filled pill eyebrow + 40px H2; intro paragraphs (tpl-lead) only are 68ch */
+body.v3 .tpl-kicker{display:inline-block !important;background:#dff5ec;color:var(--v3-brand);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+body.v3 #faq .tpl-kicker{background:#fdeee7 !important;color:var(--v3-rust) !important}
+body.v3 .tpl-sec h2,body.v3 #faq h2,body.v3 #related-tools h2,body.v3 #related-guides h2,body.v3 .author-section h2{font-family:Fraunces,Georgia,serif;font-size:40px;line-height:1.12;letter-spacing:-.01em;color:var(--v3-ink);margin:0}
+body.v3 p.tpl-lead{font-size:16px;color:var(--v3-muted);max-width:68ch;margin:14px 0 0}
+body.v3 #method p.tpl-lead{color:var(--v3-on-dark)}
+/* V3-5 hero: trust chips; featured media sized; byline as live */
+body.v3 .trust-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px}
+body.v3 .tool-featured-media img{max-width:100%;height:auto}
+body.v3 .tool-hero-copy .tpl-byline{margin:2px 0 16px;font-size:14px;color:#3d5a50}
+body.v3 .tool-hero-copy .tpl-byline a{color:#075433;font-weight:600}
+/* V3-6 calculator card: v3 signature (amber top edge, radius 20, shadow); tighter bottom.
+   The ~60px dead white band at the card bottom (1200px) is a column-height imbalance:
+   .calc-inputs (563px) is 70px taller than .calc-output (493px) and the grid's
+   align-items:start leaves the dark panel short, exposing white card below it.
+   Fix: stretch both columns to the row height, pin the output actions to the panel
+   bottom (margin-top:auto), and trim the inputs column bottom padding. */
+body.v3 .calc-card{border-radius:20px !important;box-shadow:0 24px 60px rgba(0,0,0,.18) !important;border-top:4px solid var(--v3-amber) !important;align-items:stretch !important}
+body.v3 .calc-shell{padding-bottom:40px !important}
+body.v3 .calc-inputs{padding-bottom:24px !important}
+body.v3 .calc-output .actions{margin-top:auto !important}
+body.v3 .calc-output .metric,body.v3 .anniv-card{border-radius:16px}
+/* V3-7 steps: numbered 2x2 grid, v3 tokens (counter renamed v3step) */
+body.v3 .tpl-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:v3step;list-style:none;margin:20px 0 0;padding:0}
+body.v3 .tpl-steps li{counter-increment:v3step;position:relative;border:1px solid var(--v3-line);border-radius:16px;padding:18px 20px 18px 64px;background:#fff;box-shadow:0 10px 30px rgba(4,47,42,.08);font-size:14.5px;line-height:1.55;color:var(--v3-text)}
+body.v3 .tpl-steps li:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(4,47,42,.12)}
+body.v3 .tpl-steps li::before{content:counter(v3step);position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--v3-ink);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+body.v3 .tpl-steps li strong{display:block;font-size:16px;font-weight:700;color:var(--v3-ink);margin-bottom:4px}
+/* V3-8 tables: one design (dark header, zebra, rounded 16px wrapper, caption + how-to) */
+body.v3 .v3-table-wrap{border:1px solid var(--v3-line);border-radius:16px;box-shadow:0 10px 30px rgba(4,47,42,.08);overflow-x:auto;margin:24px 0;background:#fff;min-width:0}
+body.v3 .v3-table-wrap table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
+body.v3 .v3-table-wrap table th{background:#042f2a;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:14px 18px;text-align:left;white-space:nowrap;border:0}
+body.v3 .v3-table-wrap table td{padding:14px 18px;border-bottom:1px solid var(--v3-line-soft);vertical-align:top;color:var(--v3-text);font-size:14px;line-height:1.55}
+body.v3 .v3-table-wrap table tbody tr:nth-child(even){background:var(--v3-sage-soft)}
+body.v3 .v3-table-wrap table tbody tr:hover{background:#edf7f2}
+body.v3 .v3-table-wrap table tbody tr:last-child td{border-bottom:0}
+body.v3 #worked-example .v3-table-wrap tbody tr:last-child td{font-weight:700;border-top:2px solid #042f2a}
+body.v3 .v3-table-wrap table td strong{color:var(--v3-ink)}
+body.v3 .v3-table-cap{font-size:15px;font-weight:700;color:var(--v3-ink);margin:0 0 6px}
+body.v3 #method .v3-table-cap{color:#fff}
+body.v3 .v3-table-howto{font-size:13.5px;color:var(--v3-muted);margin:0 0 12px}
+body.v3 #method .v3-table-howto{color:var(--v3-on-dark)}
+body.v3 .v3-scroll-hint{display:none;font-size:13px;color:var(--v3-muted);margin:0 0 8px}
+body.v3 #method .v3-scroll-hint{color:var(--v3-on-dark)}
+/* status pills (milestone table) */
+body.v3 .v3-pill-achieved{display:inline-block;background:#dff5ec;color:var(--v3-brand);padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+body.v3 .v3-pill-upcoming{display:inline-block;background:var(--v3-amber-soft);color:var(--v3-amber-ink);padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+/* V3-9 method step-flow: 4 numbered cards (white on dark), 2x2 grid */
+body.v3 .v3-method-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:v3mstep;list-style:none;margin:24px 0 0;padding:0}
+body.v3 .v3-method-steps li{counter-increment:v3mstep;position:relative;border-radius:16px;padding:20px 22px 20px 66px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:15px;line-height:1.6;color:var(--v3-text)}
+body.v3 .v3-method-steps li::before{content:counter(v3mstep);position:absolute;left:20px;top:20px;width:28px;height:28px;border-radius:50%;background:var(--v3-ink);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+body.v3 .v3-method-steps li strong{display:block;font-size:17px;font-weight:700;color:var(--v3-ink);margin-bottom:6px}
+body.v3 .v3-method-steps li p{margin:0}
+/* V3-10 formula strip (decimal years) — dark amber card inside the deep band */
+body.v3 .v3-formula-strip{margin:28px 0;background:rgba(245,203,109,.12);border:1px solid rgba(245,203,109,.45);border-radius:16px;padding:22px 24px}
+body.v3 .v3-formula-label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--v3-amber);margin-bottom:8px}
+body.v3 .v3-formula{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.2;color:#fff}
+body.v3 .v3-formula-example{display:block;font-family:JetBrains Mono,ui-monospace,monospace;font-size:16px;color:var(--v3-amber);margin:8px 0 12px}
+body.v3 .v3-formula-strip p{margin:0;font-size:14.5px;line-height:1.6;color:var(--v3-on-dark);max-width:none}
+/* V3-11 fact grids: value cards (worked example + milestone summary + method facts) */
+body.v3 .v3-fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 0}
+body.v3 .v3-fact-grid-2{grid-template-columns:repeat(2,1fr)}
+body.v3 .v3-fact-card{background:#fff;border:1px solid var(--v3-line);border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(4,47,42,.08)}
+body.v3 .v3-fact-card strong{display:block;font-size:16px;font-weight:700;color:var(--v3-ink);margin-bottom:6px}
+body.v3 .v3-fact-card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--v3-text)}
+body.v3 .v3-fact-value{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;color:var(--v3-ink);margin-bottom:8px}
+body.v3 #method .v3-fact-card{border:0;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+/* V3-12 callout (reading result: include-the-end-date rule) */
+body.v3 .v3-callout{border-left:4px solid var(--v3-brand);background:var(--v3-sage);border-radius:12px;padding:16px 18px;margin:24px 0 0;font-size:15px;line-height:1.6;color:var(--v3-text)}
+body.v3 .v3-callout strong{color:var(--v3-ink)}
+/* V3-13 limits: 4 cards 2x2 + 1 full-width callout */
+body.v3 .v3-limit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}
+body.v3 .v3-limit-card{background:#fff;border:1px solid var(--v3-line);border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(4,47,42,.08)}
+body.v3 .v3-limit-card strong{display:block;font-size:16px;font-weight:700;color:var(--v3-ink);margin-bottom:6px}
+body.v3 .v3-limit-card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--v3-text)}
+body.v3 .v3-limit-callout{grid-column:1 / -1;background:var(--v3-amber-soft);border:1px solid rgba(245,203,109,.6);border-left:4px solid var(--v3-amber);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--v3-text)}
+body.v3 .v3-limit-callout strong{color:var(--v3-ink)}
+/* V3-14 FAQ: sage-soft cards, no border; open = white + brand border */
+body.v3 #faq .faq-card{border:0;border-radius:16px;padding:0;margin-bottom:12px;background:var(--v3-sage-soft);overflow:hidden;box-shadow:0 4px 14px rgba(4,47,42,.05)}
+body.v3 #faq .faq-card:last-child{margin-bottom:0}
+body.v3 #faq .faq-card summary{padding:18px 20px;font-size:16px;font-weight:600;color:var(--v3-ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+body.v3 #faq .faq-card summary::-webkit-details-marker{display:none}
+body.v3 #faq .faq-card summary::after{content:'+';font-size:20px;font-weight:400;color:var(--v3-brand);flex:0 0 auto}
+body.v3 #faq .faq-card[open]{background:#fff;border:1px solid var(--v3-brand);box-shadow:0 10px 30px rgba(4,47,42,.10)}
+body.v3 #faq .faq-card[open] summary{border-bottom:1px solid var(--v3-line)}
+body.v3 #faq .faq-card[open] summary::after{content:'–'}
+body.v3 #faq .faq-card p{padding:18px 20px;margin:0;font-size:15px;line-height:1.6}
+/* V3-15 author band: 2-col (photo left, text right); photo sized (D10) */
+body.v3 .author-profile{display:grid !important;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+body.v3 .author-profile img{width:200px;max-width:100%;height:auto;border-radius:16px}
+body.v3 .author-profile h2{font-size:32px}
+body.v3 .author-profile p{max-width:68ch}
+/* V3-16 related: single-column header + card grid. 6 cards = 2 full rows at every
+   desktop width: fixed 3 cols >=1080px (auto-fit 280px gave 4 cols at 1240px
+   containers, leaving a 2-card orphan row). Filler-title arrows never orphan:
+   the last word + arrow ride in a nowrap span (see build script). */
+body.v3 .related-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) !important;gap:20px}
+@media (min-width:1080px){body.v3 .related-grid{grid-template-columns:repeat(3,1fr) !important}}
+body.v3 .v3-nowrap{white-space:nowrap}
+body.v3 .related-card{display:flex;flex-direction:column;height:100%;border-radius:16px !important;box-shadow:0 10px 30px rgba(4,47,42,.08)}
+body.v3 .related-card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(4,47,42,.12)}
+body.v3 .related-card h3{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.25}
+body.v3 .related-card p{font-size:14.5px;line-height:1.55}
+body.v3 .related-card.v3-filler{background:var(--v3-sage)}
+/* V3-17 footer: brand panel spans the full row at <=1080px (D12) */
+@media (max-width:1080px){body.v3 .footer-brand-panel{grid-column:1 / -1 !important}}
+/* V3-18 tablet (641–1080px): fact/limit grids to 2 cols (fact-grid-3 -> 2+1) */
+@media (max-width:1080px) and (min-width:641px){body.v3 .v3-fact-grid{grid-template-columns:repeat(2,1fr)}}
+/* V3-19 mobile (<=640px) */
 @media (max-width:640px){
-body.v2 section.tpl-sec,body.v2 section.section,body.v2 .author-section{padding-top:56px;padding-bottom:56px}
-body.v2 .tpl-sec h2,body.v2 #faq h2,body.v2 #related-tools h2,body.v2 #related-guides h2,body.v2 .author-section h2{font-size:28px}
-body.v2 #method h3{font-size:20px}
-body.v2 .tpl-steps{grid-template-columns:1fr}
-body.v2 .v2-table-wrap table{min-width:560px}
-body.v2 .v2-scroll-hint{display:block}
-body.v2 .related-grid{grid-template-columns:1fr}
+body.v3 section.tpl-sec,body.v3 section.section,body.v3 .author-section{padding-top:56px !important;padding-bottom:56px !important}
+body.v3 .tpl-sec h2,body.v3 #faq h2,body.v3 #related-tools h2,body.v3 #related-guides h2,body.v3 .author-section h2{font-size:30px}
+body.v3 .tpl-steps{grid-template-columns:1fr}
+body.v3 .v3-method-steps{grid-template-columns:1fr}
+body.v3 .v3-fact-grid,body.v3 .v3-fact-grid-2{grid-template-columns:1fr}
+body.v3 .v3-limit-grid{grid-template-columns:1fr}
+body.v3 .v3-formula{font-size:21px}
+body.v3 .v3-table-wrap table{min-width:560px}
+body.v3 .v3-scroll-hint{display:block}
+body.v3 .related-grid{grid-template-columns:1fr !important}
+body.v3 .author-profile{grid-template-columns:1fr}
+body.v3 .author-profile img{width:160px}
 }
-
-/* 30 Nov: mobile overflow fix (true scrollWidth metric) */
-body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
 </style>
 </head>
-<body class="page v2">
+<body class="page v3">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Sitewide Header Navigation (Authentic Age Calculator Lab Header) -->
@@ -570,7 +648,7 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
             <span class="trust-pill">&#10003; No Sign-Up Required</span>
           </div>
         </div>
-        <!-- v2: meta-compact removed — author/date now live in the byline above;
+        <!-- v3: meta-compact removed — author/date now live in the byline above;
              category is already in the breadcrumb + eyebrow, so this line only duplicated them. -->
 
         <!-- Featured Media -->
@@ -721,10 +799,10 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
                 <span id="nextMilestoneHighlight" style="font-size:var(--t-xs); color:var(--muted); font-weight:normal;">—</span>
               </div>
             </summary>
-            <p class="v2-table-cap">Career milestones and anniversary schedule</p>
-            <p class="v2-table-howto">Read across: each row is one milestone — its anniversary date, status, and days until or since.</p>
-            <p class="v2-scroll-hint">Scroll sideways to see all columns →</p>
-            <div class="v2-table-wrap" style="overflow-x:auto;">
+            <p class="v3-table-cap">Career milestones and anniversary schedule</p>
+            <p class="v3-table-howto">Read across: each row is one milestone — its anniversary date, status, and days until or since.</p>
+            <p class="v3-scroll-hint">Scroll sideways to see all columns →</p>
+            <div class="v3-table-wrap" style="overflow-x:auto;">
               <table class="milestone-table">
                 <thead>
                   <tr>
@@ -743,55 +821,91 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
         </div>
       </div>
     </section>
-<section class="tpl-sec v2-band" id="how-to-use"><div class="container"><span class="tpl-kicker">How it works</span><h2>How to use this calculator</h2><ol class="tpl-steps">
+<section class="tpl-sec v3-band" id="how-to-use"><div class="container"><span class="tpl-kicker">How it works</span><h2>How to use this calculator</h2><ol class="tpl-steps">
 <li><strong>Enter the joining date</strong> — use the official first day of active employment, as shown on the contract or onboarding record.</li>
 <li><strong>Choose the reference date</strong> — keep Today for current tenure, or pick a date for a past role, a resignation, or a future projection.</li>
 <li><strong>Decide whether to include the end date</strong> — tick the box only if the last day was a full paid day of service; it adds exactly one day.</li>
 <li><strong>Calculate and read the result</strong> — the card shows completed years, months and days first, then total days, decimal years, working days and the next anniversary.</li>
 </ol></div></section>
-<section class="tpl-sec" id="worked-example"><div class="container"><span class="tpl-kicker">Worked example</span><h2>Worked example: 4 June 2019 to 10 February 2026</h2><p>A joining date of 4 June 2019 and a reference date of 10 February 2026, run through this page's own engine.</p><p class="v2-table-cap">Step-by-step decomposition of 4 June 2019 to 10 February 2026</p>
-<p class="v2-table-howto">Read across: each step adds years, months, or days to the running total.</p>
-<p class="v2-scroll-hint">Scroll sideways to see all columns →</p>
-<div class="v2-table-wrap"><table class="tpl-table">
+<section class="tpl-sec" id="worked-example"><div class="container"><span class="tpl-kicker">Worked example</span><h2>Worked example: 4 June 2019 to 10 February 2026</h2><p class="tpl-lead">A joining date of 4 June 2019 and a reference date of 10 February 2026, run through this page's own engine.</p><p class="v3-table-cap">Step-by-step decomposition of 4 June 2019 to 10 February 2026</p>
+<p class="v3-table-howto">Read across: each step adds years, months, or days to the running total.</p>
+<p class="v3-scroll-hint">Scroll sideways to see all columns →</p>
+<div class="v3-table-wrap"><table class="tpl-table">
 <thead><tr><th>Step</th><th>Interval</th><th class="num">Adds</th><th>Running total</th></tr></thead><tbody>
 <tr><td>1. Full years</td><td>4 June 2019 → 4 June 2025</td><td class="num">6 years</td><td>6 years, 0 months, 0 days</td></tr>
 <tr><td>2. Full months</td><td>4 June 2025 → 4 February 2026</td><td class="num">8 months</td><td>6 years, 8 months, 0 days</td></tr>
 <tr><td>3. Residual days</td><td>4 February 2026 → 10 February 2026</td><td class="num">6 days</td><td>6 years, 8 months, 6 days</td></tr>
 <tr><td>Total elapsed</td><td>4 June 2019 → 10 February 2026</td><td class="num">2,443 days</td><td>2,443 ÷ 365.2425 = 6.69 decimal years</td></tr>
 </tbody></table></div>
-<p>Working days in the same span are 1,745 (Mondays to Fridays, counting the joining date and excluding the reference date). The next work anniversary is the 7th, on 4 June 2026, 114 days after the reference date. Ticking “Include the end date” adds one day: 2,444 days, or 6 years, 8 months and 7 days.</p></div></section>
-<section class="tpl-sec v2-band" id="method"><div class="container"><span class="tpl-kicker">Method</span><h2>Method: calendar-anniversary arithmetic</h2><h3>How the count works</h3><p>The engine counts in completed calendar units, never by dividing by 30 or 365. It first counts whole years to the last joining-date anniversary, then whole months, then the remaining days. When the day count goes negative, it borrows from the previous calendar month, so February is handled by its real length of 28 or 29 days. All dates are normalised to local midnight before subtraction.</p>
-<h3>Decimal years</h3><p>Total elapsed days are the plain calendar difference between the two midnights. Decimal years divide that total by 365.2425, the average length of a Gregorian year, and are shown to two decimal places.</p>
-<h3>Working days and anniversaries</h3><p>Working days count Mondays to Fridays from the joining date up to, but not including, the reference date; public holidays are not subtracted. The next anniversary is the next occurrence of the joining month and day, clamped to 28 February in a non-leap year for a 29 February joining date. Breaks in service are never credited automatically: each term is calculated on its own and the totals are added through the additional service period fields.</p></div></section>
-<section class="tpl-sec" id="reading-result"><div class="container"><span class="tpl-kicker">Reading your result</span><h2>Reading your result</h2><p>The result card gives the same tenure in four forms. Use the form your reader asks for:</p><ul>
-<li>Completed years, months and days — the headline answer for resumes, service certificates and recognition letters.</li>
-<li>Total elapsed days — the exact day count payroll and benefits teams use to check probation or leave accrual.</li>
-<li>Decimal years — total days divided by 365.2425, the figure severance and pension formulas usually want.</li>
-<li>Working days — an estimate of Mondays to Fridays only; it excludes weekends but not public holidays.</li>
-<li>Next work anniversary — the date and the days remaining until the next joining-date anniversary.</li>
-</ul></div></section>
-<section class="tpl-sec v2-band" id="visual"><div class="container"><span class="tpl-kicker">At a glance</span><h2>Milestone schedule from 4 June 2019</h2><p class="v2-table-howto">Read across for each standard milestone: its calendar date, whether it had been reached by 10 February 2026, and how far away it was.</p><p class="v2-table-cap">Career milestones for a 4 June 2019 start, measured against 10 February 2026</p>
-<p class="v2-scroll-hint">Scroll sideways to see all columns →</p>
-<div class="v2-table-wrap"><table class="tpl-table">
+<div class="v3-fact-grid v3-fact-grid-2">
+<div class="v3-fact-card"><span class="v3-fact-value">1,745 days</span><strong>Working days</strong><p>Mondays to Fridays in the same span, counting the joining date and excluding the reference date.</p></div>
+<div class="v3-fact-card"><span class="v3-fact-value">7th &middot; 4 June 2026</span><strong>Next work anniversary</strong><p>114 days after the reference date.</p></div>
+</div></div></section>
+<section class="tpl-sec v3-band" id="method"><div class="container"><span class="tpl-kicker">Method</span><h2>Method: calendar-anniversary arithmetic</h2><p class="tpl-lead">The engine counts in completed calendar units, never by dividing by 30 or 365.</p>
+<ol class="v3-method-steps">
+<li><strong>Whole years</strong><p>Count completed calendar years to the last joining-date anniversary.</p></li>
+<li><strong>Whole months</strong><p>Count the remaining whole calendar months to the last month boundary.</p></li>
+<li><strong>Remaining days</strong><p>Count the days left after the whole months.</p></li>
+<li><strong>Borrow rule</strong><p>If the day count goes negative, borrow from the previous calendar month, so February counts its real length of 28 or 29 days. All dates are normalised to local midnight before subtraction.</p></li>
+</ol>
+<p class="v3-table-cap">Method applied: 4 June 2019 to 10 February 2026</p>
+<p class="v3-table-howto">Read across: each step applies one rule of the method to the worked example.</p>
+<p class="v3-scroll-hint">Scroll sideways to see all columns &rarr;</p>
+<div class="v3-table-wrap"><table class="tpl-table">
+<thead><tr><th>Step</th><th>Rule</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1. Whole years</td><td>Count to the last anniversary</td><td>6 years</td></tr>
+<tr><td>2. Whole months</td><td>Count to the last month boundary</td><td>8 months</td></tr>
+<tr><td>3. Remaining days</td><td>Count the days left</td><td>6 days</td></tr>
+<tr><td>Check</td><td>2,443 days &divide; 365.2425</td><td>6.69 decimal years</td></tr>
+</tbody></table></div>
+<div class="v3-formula-strip"><span class="v3-formula-label">Decimal years</span><span class="v3-formula">decimal years = total days &divide; 365.2425</span><span class="v3-formula-example">2,443 &divide; 365.2425 = 6.69</span><p>Total elapsed days are the plain calendar difference between the two midnights. Decimal years divide that total by 365.2425, the average length of a Gregorian year, and are shown to two decimal places.</p></div>
+<div class="v3-fact-grid">
+<div class="v3-fact-card"><strong>Working days</strong><p>Working days count Mondays to Fridays from the joining date up to, but not including, the reference date; public holidays are not subtracted.</p></div>
+<div class="v3-fact-card"><strong>Next anniversary</strong><p>The next anniversary is the next occurrence of the joining month and day, clamped to 28 February in a non-leap year for a 29 February joining date.</p></div>
+<div class="v3-fact-card"><strong>Breaks in service</strong><p>Breaks in service are never credited automatically: each term is calculated on its own and the totals are added through the additional service period fields.</p></div>
+</div></div></section>
+<section class="tpl-sec" id="reading-result"><div class="container"><span class="tpl-kicker">Reading your result</span><h2>Reading your result</h2><p class="tpl-lead">The result card gives the same tenure in five forms. Use the form your reader asks for:</p>
+<p class="v3-table-cap">Your result, line by line &mdash; 4 June 2019 to 10 February 2026</p>
+<p class="v3-table-howto">Read across: each line of the result card, its value for the worked example, and when to use it.</p>
+<p class="v3-scroll-hint">Scroll sideways to see all columns &rarr;</p>
+<div class="v3-table-wrap"><table class="tpl-table">
+<thead><tr><th>Result line</th><th>Example value</th><th>What it means &mdash; and when to use it</th></tr></thead>
+<tbody>
+<tr><td>Completed years, months and days</td><td><strong>6 years, 8 months, 6 days</strong></td><td>The headline answer for resumes, service certificates and recognition letters.</td></tr>
+<tr><td>Total elapsed days</td><td><strong>2,443 days</strong></td><td>The exact day count payroll and benefits teams use to check probation or leave accrual.</td></tr>
+<tr><td>Decimal years</td><td><strong>6.69 years</strong></td><td>Total days divided by 365.2425, the figure severance and pension formulas usually want.</td></tr>
+<tr><td>Working days</td><td><strong>1,745 days</strong></td><td>An estimate of Mondays to Fridays only; it excludes weekends but not public holidays.</td></tr>
+<tr><td>Next work anniversary</td><td><strong>7th, on 4 June 2026 &mdash; 114 days away</strong></td><td>The date and the days remaining until the next joining-date anniversary.</td></tr>
+</tbody></table></div>
+<div class="v3-callout"><strong>Try it:</strong> tick &ldquo;Include the end date&rdquo; and the same example becomes 2,444 days, or 6 years, 8 months and 7 days.</div></div></section>
+<section class="tpl-sec v3-band" id="visual"><div class="container"><span class="tpl-kicker">At a glance</span><h2>Milestone schedule from 4 June 2019</h2><p class="v3-table-howto">Read across for each standard milestone: its calendar date, whether it had been reached by 10 February 2026, and how far away it was.</p><p class="v3-table-cap">Career milestones for a 4 June 2019 start, measured against 10 February 2026</p>
+<p class="v3-scroll-hint">Scroll sideways to see all columns →</p>
+<div class="v3-fact-grid">
+<div class="v3-fact-card"><span class="v3-fact-value">4</span><strong>Milestones achieved</strong><p>1, 2, 3 and 5 years &mdash; all reached by 10 February 2026.</p></div>
+<div class="v3-fact-card"><span class="v3-fact-value">5</span><strong>Milestones upcoming</strong><p>10, 15, 20, 25 and 30 years &mdash; still ahead.</p></div>
+<div class="v3-fact-card"><span class="v3-fact-value">4 June 2029</span><strong>Next milestone: 10 years</strong><p>1,210 days away from 10 February 2026.</p></div>
+</div>
+<div class="v3-table-wrap"><table class="tpl-table">
 <thead><tr><th>Milestone</th><th>Date</th><th>Status</th><th class="num">Days</th></tr></thead><tbody>
-<tr><td>1 year</td><td>4 June 2020</td><td>Achieved</td><td class="num">2,077 days ago</td></tr>
-<tr><td>2 years</td><td>4 June 2021</td><td>Achieved</td><td class="num">1,712 days ago</td></tr>
-<tr><td>3 years</td><td>4 June 2022</td><td>Achieved</td><td class="num">1,347 days ago</td></tr>
-<tr><td>5 years</td><td>4 June 2024</td><td>Achieved</td><td class="num">616 days ago</td></tr>
-<tr><td>10 years</td><td>4 June 2029</td><td>Upcoming</td><td class="num">1,210 days away</td></tr>
-<tr><td>15 years</td><td>4 June 2034</td><td>Upcoming</td><td class="num">3,036 days away</td></tr>
-<tr><td>20 years</td><td>4 June 2039</td><td>Upcoming</td><td class="num">4,862 days away</td></tr>
-<tr><td>25 years</td><td>4 June 2044</td><td>Upcoming</td><td class="num">6,689 days away</td></tr>
-<tr><td>30 years</td><td>4 June 2049</td><td>Upcoming</td><td class="num">8,515 days away</td></tr>
+<tr><td>1 year</td><td>4 June 2020</td><td><span class="v3-pill-achieved">Achieved</span></td><td class="num">2,077 days ago</td></tr>
+<tr><td>2 years</td><td>4 June 2021</td><td><span class="v3-pill-achieved">Achieved</span></td><td class="num">1,712 days ago</td></tr>
+<tr><td>3 years</td><td>4 June 2022</td><td><span class="v3-pill-achieved">Achieved</span></td><td class="num">1,347 days ago</td></tr>
+<tr><td>5 years</td><td>4 June 2024</td><td><span class="v3-pill-achieved">Achieved</span></td><td class="num">616 days ago</td></tr>
+<tr><td>10 years</td><td>4 June 2029</td><td><span class="v3-pill-upcoming">Upcoming</span></td><td class="num">1,210 days away</td></tr>
+<tr><td>15 years</td><td>4 June 2034</td><td><span class="v3-pill-upcoming">Upcoming</span></td><td class="num">3,036 days away</td></tr>
+<tr><td>20 years</td><td>4 June 2039</td><td><span class="v3-pill-upcoming">Upcoming</span></td><td class="num">4,862 days away</td></tr>
+<tr><td>25 years</td><td>4 June 2044</td><td><span class="v3-pill-upcoming">Upcoming</span></td><td class="num">6,689 days away</td></tr>
+<tr><td>30 years</td><td>4 June 2049</td><td><span class="v3-pill-upcoming">Upcoming</span></td><td class="num">8,515 days away</td></tr>
 </tbody></table></div></div></section>
-<section class="tpl-sec" id="limits"><div class="container"><span class="tpl-kicker">Limits</span><h2>What this tool does not do</h2><ul>
-<li>It measures calendar tenure only. Qualifying service for pensions, gratuity or severance follows employer policy and labour law, which can deduct leave or require minimum hours.</li>
-<li>Working days are an estimate: weekends are excluded, but public holidays and part-time schedules are not.</li>
-<li>A break in service is not detected. Enter each term separately and add the totals; the gap between terms is never counted.</li>
-<li>The result is only as accurate as the dates entered. A joining date taken from memory instead of the contract can shift every figure.</li>
-<li>Decimal years are an actuarial convenience, not a calendar duration. Do not quote 6.69 years where a contract asks for completed years and months.</li>
-</ul></div></section>
-<section class="section v2-band" id="faq"><div class="container paired-section"><div class="sticky-cell"><span class="kicker">Common Questions</span><h2>Years of Service Calculator FAQ</h2><p>Clear answers to common questions about calculating tenure, month lengths, rehire rules, and legal distinctions.</p></div><div class="content-cell faq">
+<section class="tpl-sec" id="limits"><div class="container"><span class="tpl-kicker">Limits</span><h2>What this tool does not do</h2><div class="v3-limit-grid">
+<div class="v3-limit-card"><strong>Calendar tenure only</strong><p>Qualifying service for pensions, gratuity or severance follows employer policy and labour law, which can deduct leave or require minimum hours.</p></div>
+<div class="v3-limit-card"><strong>Working days are an estimate</strong><p>Weekends are excluded, but public holidays and part-time schedules are not.</p></div>
+<div class="v3-limit-card"><strong>Breaks are not detected</strong><p>Enter each term separately and add the totals; the gap between terms is never counted.</p></div>
+<div class="v3-limit-card"><strong>Dates must be exact</strong><p>A joining date taken from memory instead of the contract can shift every figure.</p></div>
+<div class="v3-limit-callout"><strong>Decimal years are an actuarial convenience, not a calendar duration.</strong> Do not quote 6.69 years where a contract asks for completed years and months.</div>
+</div></div></section>
+<section class="section v3-band" id="faq"><div class="container paired-section"><div class="sticky-cell"><span class="kicker">Common Questions</span><h2>Years of Service Calculator FAQ</h2><p class="tpl-lead">Clear answers to common questions about calculating tenure, month lengths, rehire rules, and legal distinctions.</p></div><div class="content-cell faq">
 <details class="faq-card"><summary>How is years of service calculated?</summary><p>Years of service is calculated by taking your official joining date and measuring elapsed time to your reference date. First, count completed calendar years, then remaining whole calendar months, and finally the residual days.</p></details>
 <details class="faq-card"><summary>Does the calculator include the end date?</summary><p>By default, calendar interval subtraction is exclusive of the end date. If you check 'Include the end date (+1 day)', the calculation counts your final day as a completed working day.</p></details>
 <details class="faq-card"><summary>How are decimal years calculated?</summary><p>Decimal years divide total elapsed calendar days by 365.2425 (the average days in a Gregorian calendar year accounting for quadrennial leap years).</p></details>
@@ -824,7 +938,7 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
         <div class="sticky-cell">
           <span class="kicker">Continue Calculating</span>
           <h2>Related Calculators</h2>
-          <p>Explore neighboring date and chronological tools for career, personal, and project planning.</p>
+          <p class="tpl-lead">Explore neighboring date and chronological tools for career, personal, and project planning.</p>
         </div>
         <div class="content-cell">
           <div class="related-grid">
@@ -848,14 +962,14 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
               <h3>Retirement Age Calculator</h3>
               <p>Determine your projected retirement date and remaining service milestones.</p>
             </a>
-<a class="related-card v2-filler" href="../../">
+<a class="related-card v3-filler" href="../../">
               <small>Age Calculator Lab</small>
-              <h3>Browse all calculators &rarr;</h3>
+              <h3>Browse all <span class="v3-nowrap">calculators &rarr;</span></h3>
               <p>See the full directory of calculators and date tools on Age Calculator Lab.</p>
             </a>
-<a class="related-card v2-filler" href="../../categories/finance-professional/">
+<a class="related-card v3-filler" href="../../categories/finance-professional/">
               <small>Finance &amp; Professional</small>
-              <h3>More finance &amp; professional tools &rarr;</h3>
+              <h3>More finance &amp; professional <span class="v3-nowrap">tools &rarr;</span></h3>
               <p>Explore the other tools in this category.</p>
             </a>
 </div>
@@ -867,7 +981,7 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
         <div class="sticky-cell">
           <span class="kicker">Learn the Method</span>
           <h2>Practical Employment Guides</h2>
-          <p>In-depth editorial articles covering employment tenure, service calculations, and work milestones.</p>
+          <p class="tpl-lead">In-depth editorial articles covering employment tenure, service calculations, and work milestones.</p>
         </div>
         <div class="content-cell">
           <div class="related-grid">
@@ -891,14 +1005,14 @@ body.v2 .tool-hero-grid>*,body.v2 .paired-section>*{min-width:0}
               <h3>How Many Days Have I Worked? Calculate Total Days of Service</h3>
               <p>Count every single day of your employment: the inclusive +1 day rule, business weekdays, and leap-year handling.</p>
             </a>
-<a class="related-card v2-filler" href="../../methodology/">
+<a class="related-card v3-filler" href="../../methodology/">
               <small>Age Calculator Lab</small>
-              <h3>Editorial methodology &rarr;</h3>
+              <h3>Editorial <span class="v3-nowrap">methodology &rarr;</span></h3>
               <p>Read the standards behind every guide on this site.</p>
             </a>
-<a class="related-card v2-filler" href="../../author/navjeet-kamboj/">
+<a class="related-card v3-filler" href="../../author/navjeet-kamboj/">
               <small>Age Calculator Lab</small>
-              <h3>More from Navjeet Kamboj &rarr;</h3>
+              <h3>More from Navjeet <span class="v3-nowrap">Kamboj &rarr;</span></h3>
               <p>Guides and tools from the author of Age Calculator Lab.</p>
             </a>
 </div>
